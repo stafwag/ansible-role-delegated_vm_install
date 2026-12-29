@@ -16,7 +16,7 @@
     etc_hosts:
       hosts:
         - { name: "debian.*", ip: "127.0.1.1", state: "absent" }
-        - { name: "{{ inventory_hostname }}", ip: "{{ ansible_default_ipv4.address }}", state: "present" }
+        - { name: "{{ inventory_hostname }}", ip: "{{ ansible_facts['default_ipv4']['address'] }}", state: "present" }
 
 - name: Include etc_hosts role
   ansible.builtin.include_role:
